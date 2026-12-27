@@ -9,11 +9,6 @@ SENT_IDS_FILE="sent_ids.txt"
 SENT_IDS_TRIM_ABOVE=500
 SENT_IDS_TRIM_TO=300
 
-# Получение выдачи Авито
-AVITO_MAX_FETCH_ATTEMPTS=5
-AVITO_FETCH_RETRY_DELAY=5
-AVITO_ERROR_NOTIFY_COOLDOWN=3600
-
 # Временные файлы
 TMP_PAGE_GZ="/tmp/av2notify_$$.page.gz"
 TMP_PAGE_HTML="/tmp/av2notify_$$.page.html"
@@ -112,6 +107,14 @@ NTFY_TOPIC=$(get_setting NTFY_TOPIC)
 COOKIE=$(get_setting COOKIE)
 SEARCH_URL=$(get_setting SEARCH_URL)
 USER_AGENT=$(get_setting USER_AGENT)
+AVITO_MAX_FETCH_ATTEMPTS=$(get_setting AVITO_MAX_FETCH_ATTEMPTS)
+AVITO_FETCH_RETRY_DELAY=$(get_setting AVITO_FETCH_RETRY_DELAY)
+AVITO_ERROR_NOTIFY_COOLDOWN=$(get_setting AVITO_ERROR_NOTIFY_COOLDOWN)
+
+# Значения по умолчанию для необязательных настроек
+[ -n "${AVITO_MAX_FETCH_ATTEMPTS}" ] || AVITO_MAX_FETCH_ATTEMPTS=5
+[ -n "${AVITO_FETCH_RETRY_DELAY}" ] || AVITO_FETCH_RETRY_DELAY=5
+[ -n "${AVITO_ERROR_NOTIFY_COOLDOWN}" ] || AVITO_ERROR_NOTIFY_COOLDOWN=3600
 
 # Проверяем, что все данные указаны
 if [ -z "${NTFY_TOPIC}" ] || \
