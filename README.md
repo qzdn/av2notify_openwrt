@@ -2,7 +2,7 @@
 
 Уведомлялка о новых объявлениях с Авито для OpenWRT. 
 
-Тестировалось на версии `25.12.5, r33051-f5dae5ece4` на роутере `Xiaomi Mi Router 4`.
+Тестировалось на версии `25.12.5, r33051-f5dae5ece4` на роутере [`Xiaomi Mi Router 4`](https://openwrt.org/toh/xiaomi/mi_router_4#info).
 
 ## Зависимости
 

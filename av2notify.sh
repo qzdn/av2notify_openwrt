@@ -167,6 +167,7 @@ while [ "${FETCH_ATTEMPT}" -le "${AVITO_MAX_FETCH_ATTEMPTS}" ]; do
             ""|*[!0-9]*) LAST_ERROR_NOTIFY_TIME=0 ;;
         esac
         if [ $((CURRENT_TIME - LAST_ERROR_NOTIFY_TIME)) -ge "${AVITO_ERROR_NOTIFY_COOLDOWN}" ]; then
+            log "отправляю уведомление об ошибке в ntfy..."
             send_ntfy_message "Ошибка av2notify" "${FETCH_ERROR_MESSAGE}"
             NOTIFICATION_STATUS=$?
             if [ "${NOTIFICATION_STATUS}" -eq 0 ]; then
@@ -183,8 +184,6 @@ while [ "${FETCH_ATTEMPT}" -le "${AVITO_MAX_FETCH_ATTEMPTS}" ]; do
     sleep $((FETCH_ATTEMPT * AVITO_FETCH_RETRY_DELAY))
     FETCH_ATTEMPT=$((FETCH_ATTEMPT + 1))
 done
-
-rm -f "${ERROR_NOTIFY_FILE}"
 
 gunzip -c "${TMP_PAGE_GZ}" > "${TMP_PAGE_HTML}"
 GUNZIP_STATUS=$?
@@ -205,7 +204,7 @@ log "парсинг объявлений..."
 tr -d "\n\r" < "${TMP_PAGE_HTML}" | xpath_parse_stream "${ADS_PATTERN}" > "${TMP_ADS_FILE}"
 XPATH_STATUS=$?
 rm -f "${TMP_PAGE_HTML}"
-if [ "${XPATH_STATUS}" -eq 11 ]; then
+if [ "${XPATH_STATUS}" -eq 11 ]; then # https://github.com/GNOME/libxml2/blob/master/xmllint.c#L93
     XPATH_STATUS=0
 fi
 if [ "${XPATH_STATUS}" -ne 0 ]; then
